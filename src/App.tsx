@@ -12,6 +12,12 @@ import ClientTrainingCenter from './pages/Clients/ClientTrainingCenter';
 import ClientPortal from './pages/client/ClientPortal';
 import ViewSwitcher from './components/layout/ViewSwitcher';
 
+// Fix-It Pro Pages
+import FixItProAuth from './pages/FixItPro/Auth';
+import FixItProDashboard from './pages/FixItPro/Dashboard';
+import FixItProProjects from './pages/FixItPro/Projects';
+import FixItProProjectDetail from './pages/FixItPro/ProjectDetail';
+
 // Add future flags
 const router = {
   future: {
@@ -47,6 +53,12 @@ export default function App() {
               <ClientPortal />
             </ProtectedRoute>
           } />
+
+          {/* Fix-It Pro Routes */}
+          <Route path="/fixitpro/auth" element={<FixItProAuth />} />
+          <Route path="/fixitpro/dashboard" element={<FixItProDashboard />} />
+          <Route path="/fixitpro/projects" element={<FixItProProjects />} />
+          <Route path="/fixitpro/projects/:projectId" element={<FixItProProjectDetail />} />
 
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
