@@ -30,16 +30,16 @@ class Settings(BaseSettings):
     OPENAI_API_KEY: Optional[str] = None
     ANTHROPIC_API_KEY: Optional[str] = None
 
-    # Neo4j
-    NEO4J_URI: str = "bolt://localhost:7687"
-    NEO4J_USER: str = "neo4j"
-    NEO4J_PASSWORD: str = "password"
+    # Neo4j (Optional - only needed for advanced Prometheus features)
+    NEO4J_URI: Optional[str] = None
+    NEO4J_USER: Optional[str] = None
+    NEO4J_PASSWORD: Optional[str] = None
 
-    # Redis
-    REDIS_URL: str = "redis://localhost:6379"
+    # Redis (Optional - only needed for job queue)
+    REDIS_URL: Optional[str] = None
 
-    # Prometheus
-    PROMETHEUS_PATH: str = "/home/user/prometheus-clone"
+    # Prometheus (Optional - path to Prometheus AI engine)
+    PROMETHEUS_PATH: Optional[str] = None
 
     # CORS
     CORS_ORIGINS: str = "http://localhost:5173,http://localhost:3000"
