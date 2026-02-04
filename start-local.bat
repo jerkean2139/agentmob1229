@@ -24,11 +24,12 @@ if not exist "backend\.env" (
     echo IMPORTANT: You need to add an AI API key!
     echo.
     echo Edit backend\.env and add ONE of these:
+    echo   - GEMINI_API_KEY=... (Recommended - Free tier!)
     echo   - OPENAI_API_KEY=sk-...
     echo   - ANTHROPIC_API_KEY=sk-ant-...
-    echo   - GEMINI_API_KEY=...
     echo.
     echo Get your API key from:
+    echo   - Gemini (Recommended): https://aistudio.google.com/app/apikey
     echo   - OpenAI: https://platform.openai.com/api-keys
     echo   - Anthropic: https://console.anthropic.com/
     echo.

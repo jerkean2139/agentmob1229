@@ -22,10 +22,13 @@ class Settings(BaseSettings):
     GITHUB_CLIENT_ID: Optional[str] = None
     GITHUB_CLIENT_SECRET: Optional[str] = None
 
-    # AI Models
+    # AI Models (Gemini recommended - free tier, fast, cost-effective)
+    # Get Gemini key from: https://aistudio.google.com/app/apikey
+    GEMINI_API_KEY: Optional[str] = None
+
+    # Alternative AI providers
     OPENAI_API_KEY: Optional[str] = None
     ANTHROPIC_API_KEY: Optional[str] = None
-    GEMINI_API_KEY: Optional[str] = None
 
     # Neo4j
     NEO4J_URI: str = "bolt://localhost:7687"
@@ -45,6 +48,17 @@ class Settings(BaseSettings):
     def cors_origins_list(self) -> list[str]:
         """Convert CORS_ORIGINS string to list"""
         return [origin.strip() for origin in self.CORS_ORIGINS.split(",")]
+
+    @property
+    def ai_provider(self) -> Optional[str]:
+        """Get the configured AI provider (priority: Gemini > OpenAI > Anthropic)"""
+        if self.GEMINI_API_KEY:
+            return "gemini"
+        elif self.OPENAI_API_KEY:
+            return "openai"
+        elif self.ANTHROPIC_API_KEY:
+            return "anthropic"
+        return None
 
     class Config:
         env_file = ".env"

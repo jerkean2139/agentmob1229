@@ -6,12 +6,18 @@
 
 You need **at least ONE** of these:
 
-**Option A: OpenAI (Most Popular)**
+**Option A: Google Gemini (Recommended - Free tier available!)**
+1. Go to https://aistudio.google.com/app/apikey
+2. Click "Create API Key"
+3. Copy your key
+4. **Why Gemini?** Free tier, fast, cost-effective, powerful
+
+**Option B: OpenAI**
 1. Go to https://platform.openai.com/api-keys
 2. Create new secret key
 3. Copy it (starts with `sk-`)
 
-**Option B: Anthropic/Claude**
+**Option C: Anthropic/Claude**
 1. Go to https://console.anthropic.com/
 2. Get your API key
 3. Copy it (starts with `sk-ant-`)
@@ -30,12 +36,14 @@ copy .env.example .env
 notepad .env
 ```
 
-Find this line and add your key:
+Find these lines and add your key:
 ```bash
-# Add your actual key here (remove the # to uncomment)
-OPENAI_API_KEY=sk-your-actual-key-here
-# OR
-ANTHROPIC_API_KEY=sk-ant-your-actual-key-here
+# Recommended: Add your Gemini API key
+GEMINI_API_KEY=your-actual-key-here
+
+# Or use one of these alternatives:
+# OPENAI_API_KEY=sk-your-actual-key-here
+# ANTHROPIC_API_KEY=sk-ant-your-actual-key-here
 ```
 
 Save and close.
@@ -158,8 +166,9 @@ netstat -ano | findstr :8000
 ### Backend shows "No AI API key configured"
 **Solution:**
 1. Edit `backend/.env`
-2. Add your API key (uncomment the line)
-3. Restart: `docker-compose -f docker-compose.fixitpro.yml restart backend`
+2. Add your Gemini API key: `GEMINI_API_KEY=your-key-here`
+3. Get key from: https://aistudio.google.com/app/apikey
+4. Restart: `docker-compose -f docker-compose.fixitpro.yml restart backend`
 
 ### Frontend shows "Network Error"
 **Solution:**
@@ -211,10 +220,12 @@ agentmob1229/
 
 ### `backend/.env` - Your API Keys
 ```bash
-# Required: At least ONE AI API key
-OPENAI_API_KEY=sk-...
-# OR
-ANTHROPIC_API_KEY=sk-ant-...
+# Required: At least ONE AI API key (Gemini recommended)
+GEMINI_API_KEY=your-key-here  # Get from: https://aistudio.google.com/app/apikey
+
+# Alternative providers:
+# OPENAI_API_KEY=sk-...
+# ANTHROPIC_API_KEY=sk-ant-...
 
 # Auto-configured by Docker Compose:
 DATABASE_URL=postgresql+asyncpg://vybekoderz:changeme123@localhost:5432/vybekoderz
